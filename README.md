@@ -45,7 +45,7 @@ An end-to-end analytics project exploring Washington State's electric vehicle po
 | **Jupyter Notebook** | Runs the Python workflow in [`EV_Project.ipynb`](https://github.com/ddvaibhav/EV_Cars/blob/main/EV_Project.ipynb) |
 | **MySQL 8+** | Stores/query-ready vehicle and location data; [`DA_EV_Project.sql`](https://github.com/ddvaibhav/EV_Cars/blob/main/DA_EV_Project.sql) contains analysis queries |
 | **Power BI** | Connects to MySQL and presents report visuals, KPIs, and interactive filters |
-| **DAX** | Defines measures such as vehicle count, distinct makes/models, and average range |
+| **DAX** | Used for calculations in the Power BI data model |
 
 ---
 
@@ -146,7 +146,7 @@ df.to_sql("vehicles", con=engine, if_exists="replace", index=False, chunksize=10
 4. Select **Import** for an in-memory copy, or **DirectQuery** if supported and suitable for your setup.
 5. Authenticate with your MySQL account and select `vehicles` and optionally `locations` in Navigator.
 6. In Model view, relate tables by `postal_code` if using the location table; check data types and relationship cardinality.
-7. Add DAX measures and visuals, then refresh the model when source data changes.
+7. Create report visuals and refresh the model when source data changes.
 
 > **Repository accuracy:** this repository contains the notebook, SQL, dataset archives, dashboard image, and animated preview. It does not contain a Power BI `.pbix` file, database credentials, or an active connection configuration. The steps above describe how to reproduce the pipeline.
 
@@ -178,32 +178,6 @@ The SQL script creates and selects the `ev_project` database and includes querie
 - Manufacturer ranking, EV-type distribution, and yearly trend
 
 > The SQL script expects `vehicles` and `locations` tables to have already been loaded. Table import steps are described above.
-
----
-
-## 🧮 Example DAX Measures
-
-After loading the `vehicles` table into Power BI, measures can use that table name:
-
-```DAX
-Total Vehicles =
-COUNTROWS(vehicles)
-```
-
-```DAX
-Distinct Manufacturers =
-DISTINCTCOUNT(vehicles[make])
-```
-
-```DAX
-Distinct Models =
-DISTINCTCOUNT(vehicles[model])
-```
-
-```DAX
-Average Electric Range =
-AVERAGE(vehicles[electric_range])
-```
 
 ---
 
