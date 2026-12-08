@@ -1,156 +1,270 @@
-# ⚡ ELECTRIC VEHICLE ANALYTICS
+&#x20;\<div align="center">
 
-<div align="center">
 
-<img src="https://images.unsplash.com/photo-1593941707882-a5bba14938c7?w=1200&h=400&fit=crop" width="100%" alt="Electric vehicle charging"/>
 
-# 🚗 EV Sales & Population Dashboard
+# ⚡ EV Population Analytics Dashboard
 
-### Washington State | Electric Vehicle Data Analytics
+**End-to-end Data Analytics Project | Washington State Electric Vehicle Population**
 
-**Explore • Analyze • Visualize • Discover**
 
-<img src="assets/ev-dashboard-animated.gif" width="100%" alt="Animated dashboard"/>
 
-![Power BI](https://img.shields.io/badge/Power%20BI-Analytics-F2C811?style=for-the-badge&logo=powerbi&logoColor=black)
-![Data Analytics](https://img.shields.io/badge/Data-Analytics-0ea5e9?style=for-the-badge)
-![EV](https://img.shields.io/badge/Domain-Electric%20Vehicles-16a34a?style=for-the-badge)
+\
 
-</div>
+
+
+
+\</div>
 
 ---
 
-## 🌎 ABOUT THE PROJECT
+## 🎯 Project Overview
 
-An interactive Power BI dashboard designed to explore the electric vehicle population across Washington State.
+This project analyses the **Washington State Electric Vehicle Population dataset** to understand EV adoption, manufacturer performance, vehicle distribution, electric range and vehicle type composition.
 
-This project transforms raw EV data into meaningful insights through data cleaning, DAX calculations, KPI development, and interactive visualizations.
+The dashboard transforms raw EV data into meaningful insights using Power Query, DAX calculations, KPI development and interactive Power BI visualizations.
 
-<div align="center">
+> 👀 You don't need to open the `.pbix` file to understand this project. The important metrics, charts and insights are presented below.
 
-<img src="https://images.unsplash.com/photo-1560958089-b8a1929cea89?w=900&h=350&fit=crop" width="85%" alt="Electric vehicle"/>
+---
 
-</div>
+## 🔄 Project Workflow
 
-## 📊 DASHBOARD AT A GLANCE
-
-| ⚡ Total EVs | 🏭 Manufacturers | 🚘 Models |
-|:---:|:---:|:---:|
-| # 135K | # 36 | # 126 |
-
-| 🔋 Average Range | 🥇 Top Manufacturer | 📍 Region |
-|:---:|:---:|:---:|
-| 128.92 Miles | Tesla | Washington |
-
-## 🖥️ DASHBOARD SHOWCASE
-
-<div align="center">
-
-### 📈 Main Analytics Dashboard
-
-<img src="assets/ev-sales-dashboard.webp" width="100%" alt="EV dashboard"/>
-
-*Interactive dashboard with KPIs, trends, comparisons and filters.*
-
-</div>
-
-## 🔋 ELECTRIC VEHICLE COMPOSITION
-
-<div align="center">
-
-### BEV vs PHEV
-
-| 🔵 Battery Electric Vehicle | 🟣 Plug-in Hybrid |
-|:---:|:---:|
-| **104K** | **31K** |
-| 76.93% | 23.07% |
-
-</div>
-
-## 📸 EXPLORE ELECTRIC MOBILITY
-
-<div align="center">
-
-<img src="https://images.unsplash.com/photo-1593941707882-a5bba14938c7?w=500&h=280&fit=crop" width="48%" alt="EV charging"/>
-
-<img src="https://images.unsplash.com/photo-1560958089-b8a1929cea89?w=500&h=280&fit=crop" width="48%" alt="Electric car"/>
-
-<img src="https://images.unsplash.com/photo-1594534475808-b18fc33b045e?w=500&h=280&fit=crop" width="48%" alt="Electric mobility"/>
-
-<img src="https://images.unsplash.com/photo-1593941707882-a5bba14938c7?w=500&h=280&fit=crop" width="48%" alt="EV charging station"/>
-
-</div>
-
-## ✨ KEY DASHBOARD FEATURES
-
-| Visual | Analysis |
-|:---:|---|
-| 📈 | Model Year Trend |
-| 🏆 | Top 10 Manufacturers |
-| 🗺️ | County-wise EV Distribution |
-| 🔋 | BEV vs PHEV Comparison |
-| ⚡ | Electric Range Categories |
-| 🎛️ | Interactive Slicers |
-
-## 🔄 PROJECT WORKFLOW
-
-```mermaid
-flowchart TD
-    A["📂 Raw EV Dataset"] --> B["🧹 Data Cleaning"]
-    B --> C["⚙️ Power Query"]
-    C --> D["📊 Data Analysis"]
-    D --> E["🧮 DAX Measures"]
-    E --> F["📈 Visualizations"]
-    F --> G["🚗 EV Dashboard"]
+```text
+EV Dataset  ──►  Power Query  ──►  Data Analysis  ──►  DAX  ──►  Power BI
+ Raw Data       Clean & Transform    Explore Data     KPIs      Dashboard
 ```
 
-## 🛠️ TECHNOLOGY STACK
+| Step | Tool              | What was done                                      |
+| ---- | ----------------- | -------------------------------------------------- |
+| 1    | **Dataset**       | Imported Washington State EV population data       |
+| 2    | **Power Query**   | Cleaned, transformed and prepared columns          |
+| 3    | **Data Analysis** | Explored manufacturers, models and EV types        |
+| 4    | **DAX**           | Created KPI measures and calculations              |
+| 5    | **Power BI**      | Developed interactive dashboard and visualizations |
 
-<div align="center">
+---
 
-<img src="https://skillicons.dev/icons?i=powerbi" alt="Power BI"/>
+## 📌 Key Metrics (KPIs)
 
-<br/>
+\<div align="center">
 
-![Power Query](https://img.shields.io/badge/Power%20Query-217346?style=for-the-badge)
-![DAX](https://img.shields.io/badge/DAX-4472C4?style=for-the-badge)
-![Data Cleaning](https://img.shields.io/badge/Data%20Cleaning-0EA5E9?style=for-the-badge)
-![Data Visualization](https://img.shields.io/badge/Data%20Visualization-8B5CF6?style=for-the-badge)
 
-</div>
 
-## 🔍 KEY INSIGHTS
+\</div>
 
-- Tesla leads the displayed manufacturer comparison.
-- BEVs represent 76.93% of the displayed EV population.
-- PHEVs represent 23.07%.
-- Later model years show noticeable growth in the displayed trend.
-- Short and Long range categories are prominent.
+| KPI                    |                Value |
+| ---------------------- | -------------------: |
+| Total EVs              |             **135K** |
+| Total Manufacturers    |               **36** |
+| Total Models           |              **126** |
+| Average Electric Range |     **128.92 Miles** |
+| Top Manufacturer       |            **Tesla** |
+| Region                 | **Washington State** |
 
-## 👨‍💻 DEVELOPER
+---
 
-<div align="center">
+## 📈 Dashboard Visualizations
 
-<img src="https://github.com/ddvaibhav.png" width="120" style="border-radius:50%;" alt="Developer profile"/>
+\<div align="center">
+
+### 🚘 Top EV Manufacturers
+
+
+
+### 🔋 BEV vs PHEV Distribution
+
+
+
+### 📅 EV Population by Model Year
+
+
+
+### ⚡ Electric Range Distribution
+
+
+
+### 🗺️ County-wise EV Distribution
+
+
+
+\</div>
+
+---
+
+## 🔍 Key Insights
+
+\<details open> \<summary>\<b>🏭 Manufacturer Analysis\</b>\</summary>
+
+- Tesla is the leading manufacturer in the displayed comparison.
+- The dashboard compares the top 10 manufacturers by EV population.
+- A total of 36 manufacturers are represented in the displayed KPI.
+
+\</details>
+
+\<details> \<summary>\<b>🔋 Electric Vehicle Type Analysis\</b>\</summary>
+
+- **BEV:** 104K (76.93%)
+- **PHEV:** 31K (23.07%)
+- BEVs account for the larger share of the displayed EV population.
+
+\</details>
+
+\<details> \<summary>\<b>📅 Model Year Analysis\</b>\</summary>
+
+- EV population shows noticeable growth in the later model years displayed.
+- The final point in the displayed trend shows a decline.
+- Model year slicers allow further exploration.
+
+\</details>
+
+\<details> \<summary>\<b>⚡ Electric Range Analysis\</b>\</summary>
+
+- Vehicles are grouped into Short, Medium, Long and Very Long range categories.
+- Short and Long categories are prominent in the displayed chart.
+- Average electric range is 128.92 miles in the preview.
+
+\</details>
+
+\<details> \<summary>\<b>🗺️ Geographic Analysis\</b>\</summary>
+
+- County-level analysis helps explore the distribution of EVs across Washington State.
+- Geographic filtering helps identify areas with higher EV populations.
+
+\</details>
+
+---
+
+## 🎛️ Dashboard Features
+
+- ✅ KPI cards for Total EVs, Manufacturers, Models and Average Range.
+- ✅ Top 10 Manufacturers comparison.
+- ✅ EV Population by Model Year.
+- ✅ County-wise EV distribution.
+- ✅ BEV vs PHEV comparison.
+- ✅ Electric Range Categories.
+- ✅ Interactive slicers: **Model Year, Make, County and EV Type**.
+- ✅ Dark-themed interactive dashboard.
+
+---
+
+## 🧹 Data Cleaning & Transformation
+
+The dataset was prepared using Power Query.
+
+\<details> \<summary>\<b>Show Data Preparation Steps\</b>\</summary>
+
+1. Checked missing and empty values.
+2. Reviewed duplicate records.
+3. Corrected column data types.
+4. Converted `postal_code` into Text format.
+5. Reviewed invalid postal code values.
+6. Prepared electric range categories.
+7. Validated the cleaned dataset before creating visualizations.
+
+\</details>
+
+---
+
+## 🧮 DAX Measures
+
+\<details> \<summary>\<b>Show KPI Measures\</b>\</summary>
+
+**Total EVs**
+
+```dax
+Total EVs =
+COUNTROWS('EV_Data')
+```
+
+**Total Manufacturers**
+
+```dax
+Total Manufacturers =
+DISTINCTCOUNT('EV_Data'[make])
+```
+
+**Total Models**
+
+```dax
+Total Models =
+DISTINCTCOUNT('EV_Data'[model])
+```
+
+**Average Electric Range**
+
+```dax
+Average Range =
+AVERAGE('EV_Data'[electric_range])
+```
+
+*Replace `EV_Data` with your actual table name if different.*
+
+\</details>
+
+---
+
+## 📁 Repository Structure
+
+| File                               | Description                    |
+| ---------------------------------- | ------------------------------ |
+| `assets/`                          | Dashboard visuals and graphics |
+| `assets/ev-dashboard-animated.gif` | Animated dashboard preview     |
+| `assets/ev-sales-dashboard.webp`   | Full dashboard screenshot      |
+| `assets/ev-kpi.svg`                | KPI visual                     |
+| `assets/manufacturer.svg`          | Manufacturer chart             |
+| `assets/ev-type.svg`               | BEV vs PHEV chart              |
+| `assets/year-trend.svg`            | Model year trend               |
+| `assets/range.svg`                 | Range distribution             |
+| `assets/county.svg`                | County analysis                |
+| `EV-Sales-Dashboard.pbix`          | Power BI project               |
+| `README.md`                        | Project documentation          |
+
+---
+
+## 🛠️ Tools & Skills Used
+
+\<div align="center">
+
+
+
+
+\
+
+
+\</div>
+
+---
+
+## ▶️ How to Explore
+
+1. Clone or download this repository.
+2. Open the `.pbix` file in Power BI Desktop.
+3. Connect or refresh the dataset if required.
+4. Explore the dashboard using interactive slicers.
+5. Analyze EV population, manufacturers and electric range.
+
+---
+
+## 👨‍💻 Author
+
+\<div align="center">
+
+\<img src="[https://github.com/ddvaibhav.png](https://github.com/ddvaibhav.png)" width="110" alt="Vaibhav's GitHub profile"/>
 
 ### Vaibhav Dnyaneshwar Daspute
 
 **Aspiring Data Analyst | Full Stack Developer**
 
-[![GitHub](https://img.shields.io/badge/GitHub-ddvaibhav-black?style=for-the-badge&logo=github)](https://github.com/ddvaibhav)
+[GitHub](https://github.com/ddvaibhav) · [LinkedIn](https://linkedin.com/in/vaibhav-daspute-1015ab277)
 
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-blue?style=for-the-badge&logo=linkedin)](https://linkedin.com/in/vaibhav-daspute-1015ab277)
-
-</div>
+\</div>
 
 ---
 
-<div align="center">
+\<div align="center">
 
-# ⚡ THE FUTURE IS ELECTRIC
+### ⚡ Driving Insights. Powering an Electric Future.
 
-**Turning Data into Insights. Driving a Smarter Future.**
+**If you find this project useful, give it a ⭐**
 
-⭐ If you like this project, give it a star!
-
-</div>
+\</div>
