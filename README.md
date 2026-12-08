@@ -13,15 +13,9 @@
 
 ## ⚡ Project Overview
 
-An end-to-end analytics project exploring Washington State's electric vehicle population. Python is used to inspect and clean the dataset, MySQL to run analytical queries, and Power BI to present the results in a dashboard.
+An end-to-end analytics project exploring Washington State's electric vehicle population. Python is used to inspect, clean, and explore the dataset; MySQL to query vehicle trends; and Power BI to present analytical results in a dashboard.
 
-> **Dataset note:** this source records registered vehicles. In the SQL file, one vehicle row is treated as one record/sale for analysis; it should not be interpreted as verified sales transactions.
-
-<div align="center">
-
-**135,038 vehicle records · Washington State EV population**
-
-</div>
+> **Dataset note:** the source records registered vehicles. One vehicle row is treated as one record in the project analysis; it should not be interpreted as a verified sales transaction.
 
 ---
 
@@ -43,57 +37,118 @@ An end-to-end analytics project exploring Washington State's electric vehicle po
 
 ---
 
-## 🧰 Tools & Technologies Used
+## 🧰 Tools & Technologies
 
-| Tool | How it is used in this project |
+| Tool | How it is used |
 |:--|:--|
-| **Python** | Pandas and NumPy for loading, cleaning, transforming, and validating the dataset; Matplotlib and Seaborn for exploratory analysis/visualization |
+| **Python** | Pandas and NumPy for loading, cleaning, transforming, and validating data; Matplotlib and Seaborn for exploratory charts |
 | **Jupyter Notebook** | Runs the Python workflow in [`EV_Project.ipynb`](https://github.com/ddvaibhav/EV_Cars/blob/main/EV_Project.ipynb) |
 | **MySQL 8+** | Stores/query-ready vehicle and location data; [`DA_EV_Project.sql`](https://github.com/ddvaibhav/EV_Cars/blob/main/DA_EV_Project.sql) contains analysis queries |
-| **Power BI** | Connects to the MySQL database and presents report visuals, KPIs, and interactive filters |
-| **DAX** | Defines report measures such as vehicle count, distinct makes/models, and average range |
-| **GitHub** | Stores the notebook, SQL, dataset archives, dashboard preview, and documentation |
+| **Power BI** | Connects to MySQL and presents report visuals, KPIs, and interactive filters |
+| **DAX** | Defines measures such as vehicle count, distinct makes/models, and average range |
 
 ---
 
-## 🔄 Data Pipeline: Python → MySQL → Power BI
+## 🔄 Project Data Flow
 
 ```mermaid
 flowchart LR
-    A[Source EV CSV] --> B[Python: Pandas cleaning]
-    B --> C[Cleaned CSV export]
-    C --> D[MySQL Workbench: import into tables]
+    A[Source EV CSV] --> B[Python: Pandas cleaning and EDA]
+    B --> C[Cleaned CSV: output/ev_cleaned.csv]
+    C --> D[MySQL Workbench: CSV import]
     D --> E[MySQL: SQL analysis]
     E --> F[Power BI: MySQL connector]
-    F --> G[Model, DAX & dashboard]
+    F --> G[Data model, DAX and dashboard]
 ```
 
-### 1. Python → MySQL
+### 1. Python data preparation
 
-The notebook reads the source CSV with Pandas, checks and cleans columns/values, checks duplicate vehicle IDs, creates fields such as `ev_type_short` and `range_category`, and saves the cleaned data to `output/ev_cleaned.csv`.
+The notebook loads the CSV into a Pandas DataFrame and examines its shape, columns, data types, and summary statistics. It standardizes column names, checks missing values and duplicate vehicle IDs, normalizes selected text columns, derives a short BEV/PHEV label and electric-range categories, and exports the cleaned dataset to `output/ev_cleaned.csv`.
 
-To load that output into MySQL:
+### 2. Python EDA and charts
 
-1. Create/select the `ev_project` database (the SQL script creates it and runs `USE ev_project`).
-2. In MySQL Workbench, use **Table Data Import Wizard** to import `output/ev_cleaned.csv` into a vehicle table named `vehicles`; confirm the column types and `dol_vehicle_id` field.
-3. Import or create the location lookup table as `locations` if you want to run the location join queries. The SQL file expects `locations` to contain `postal_code`, `county`, and `state`.
-4. Check the imported row count and column names before running the SQL script.
+The notebook uses **Pandas `groupby` and aggregation** to summarize EV records by manufacturer and calculate total vehicles, distinct models, average electric range, average listed MSRP, and manufacturer market share. It sorts those results to compare the leading manufacturers. Matplotlib and Seaborn are imported for visual exploration and charting.
 
-The notebook currently saves a CSV file; it does **not** contain a live Python-to-MySQL connector call. Workbench's CSV import is the documented bridge in this workflow.
+Useful EDA charts for these summaries include:
 
-### 2. MySQL → Power BI
+- **Horizontal bar chart:** vehicle counts by leading manufacturer.
+- **Bar chart:** manufacturer market share.
+- **Bar chart:** average electric range by EV type or manufacturer.
+- **Year trend line:** vehicle record counts by model year.
+- **EV type distribution:** BEV versus PHEV counts or percentages.
 
-To connect Power BI Desktop to the MySQL database:
+These charts are built from grouped summary DataFrames: aggregate first, sort or select the categories to display, then pass the category and metric columns to Matplotlib/Seaborn. The notebook's manufacturer summary is the source for the manufacturer and market-share comparisons; use the notebook to see its executed plots and outputs.
 
-1. Install the MySQL Connector/NET driver if Power BI prompts for it.
+Example pattern:
+
+```python
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+manufacturer_summary = (
+    df.groupby("make", as_index=False)
+      .agg(total_vehicles=("dol_vehicle_id", "count"))
+      .sort_values("total_vehicles", ascending=False)
+      .head(10)
+)
+
+sns.barplot(data=manufacturer_summary, x="total_vehicles", y="make", color="#16a34a")
+plt.title("Top 10 EV Manufacturers")
+plt.xlabel("Registered vehicles")
+plt.ylabel("Manufacturer")
+plt.tight_layout()
+plt.show()
+```
+
+### 3. Python → MySQL
+
+**What the repository currently does:** the notebook writes a cleaned CSV file. It does not contain a Python MySQL connector call. The documented import bridge is MySQL Workbench's **Table Data Import Wizard**:
+
+1. Run the notebook and locate `output/ev_cleaned.csv`.
+2. In MySQL Workbench, create/select the `ev_project` database. The SQL script also creates and selects this database.
+3. Use **Table Data Import Wizard** to import the cleaned CSV into a table named `vehicles`; confirm column names and data types.
+4. Prepare/import a `locations` table with `postal_code`, `county`, and `state` if you want to run the SQL location-join queries.
+5. Verify the table row count and columns before running `DA_EV_Project.sql`.
+
+#### Optional direct Python-to-MySQL connection
+
+If you want Python to write the cleaned DataFrame directly to MySQL instead of importing a CSV through Workbench, install SQLAlchemy and a MySQL driver, then use a SQLAlchemy connection. Keep credentials in environment variables; do not commit passwords to the repository.
+
+```bash
+pip install sqlalchemy pymysql
+```
+
+```python
+import os
+from sqlalchemy import create_engine
+
+user = os.environ["MYSQL_USER"]
+password = os.environ["MYSQL_PASSWORD"]
+host = os.getenv("MYSQL_HOST", "localhost")
+port = os.getenv("MYSQL_PORT", "3306")
+database = "ev_project"
+
+engine = create_engine(
+    f"mysql+pymysql://{user}:{password}@{host}:{port}/{database}"
+)
+
+# `df` is the cleaned DataFrame created in the notebook.
+df.to_sql("vehicles", con=engine, if_exists="replace", index=False, chunksize=1000)
+```
+
+> This direct connector snippet is an optional reproducible method; it is not currently implemented in the checked-in notebook. For production workflows, define the MySQL table schema explicitly and avoid replacing tables if you need to preserve indexes, keys, or constraints.
+
+### 4. MySQL → Power BI
+
+1. Install the MySQL Connector/NET driver if Power BI requests it.
 2. In Power BI Desktop, choose **Home → Get data → MySQL database**.
-3. Enter the MySQL server (for a local installation, commonly `localhost:3306`) and database `ev_project`.
-4. Choose **Import** to load a snapshot, or **DirectQuery** if supported and appropriate for your setup.
-5. Sign in with your MySQL credentials, then select `vehicles` and, if available, `locations` in Navigator.
-6. In Model view, relate the tables using `postal_code` if you use both tables. Validate data types and relationship cardinality.
-7. Create measures and visuals, then use **Refresh** to reload imported data.
+3. Enter your MySQL server (a local installation commonly uses `localhost:3306`) and database `ev_project`.
+4. Select **Import** for an in-memory copy, or **DirectQuery** if supported and suitable for your setup.
+5. Authenticate with your MySQL account and select `vehicles` and optionally `locations` in Navigator.
+6. In Model view, relate tables by `postal_code` if using the location table; check data types and relationship cardinality.
+7. Add DAX measures and visuals, then refresh the model when source data changes.
 
-> **Repository accuracy:** the repository includes a dashboard image, notebook, dataset archives, and SQL file. It does not include a Power BI `.pbix` file, MySQL credentials, or a Python database connection script. The steps above explain how to reproduce the connections; they do not claim a saved live connection is included.
+> **Repository accuracy:** this repository contains the notebook, SQL, dataset archives, dashboard image, and animated preview. It does not contain a Power BI `.pbix` file, database credentials, or an active connection configuration. The steps above describe how to reproduce the pipeline.
 
 ---
 
@@ -101,30 +156,13 @@ To connect Power BI Desktop to the MySQL database:
 
 | Metric | Value shown in project documentation |
 |:--|--:|
-| Total EVs | **135K** |
+| Total EV records | **135K** |
 | Manufacturers | **36** |
 | Models | **126** |
 | Average electric range | **128.92 miles** |
 | Leading manufacturer | **Tesla** |
 
-The report explores manufacturer population, BEV/PHEV distribution, model-year trends, electric-range categories, and county distribution. Use the dashboard image and animated preview above to see the visuals.
-
-### Manufacturer logos
-
-<div align="center">
-
-<img src="https://raw.githubusercontent.com/ddvaibhav/EV_Cars/main/tesla.png" width="72" alt="Tesla" />&nbsp;
-<img src="https://raw.githubusercontent.com/ddvaibhav/EV_Cars/main/nissan.png" width="72" alt="Nissan" />&nbsp;
-<img src="https://raw.githubusercontent.com/ddvaibhav/EV_Cars/main/chevrolet.png" width="72" alt="Chevrolet" />&nbsp;
-<img src="https://raw.githubusercontent.com/ddvaibhav/EV_Cars/main/ford.png" width="72" alt="Ford" />&nbsp;
-<img src="https://raw.githubusercontent.com/ddvaibhav/EV_Cars/main/bmw.png" width="72" alt="BMW" />&nbsp;
-<img src="https://raw.githubusercontent.com/ddvaibhav/EV_Cars/main/kia.png" width="72" alt="Kia" />&nbsp;
-<img src="https://raw.githubusercontent.com/ddvaibhav/EV_Cars/main/toyota.png" width="72" alt="Toyota" />&nbsp;
-<img src="https://raw.githubusercontent.com/ddvaibhav/EV_Cars/main/volkswagen.png" width="72" alt="Volkswagen" />&nbsp;
-<img src="https://raw.githubusercontent.com/ddvaibhav/EV_Cars/main/audi.png" width="72" alt="Audi" />&nbsp;
-<img src="https://raw.githubusercontent.com/ddvaibhav/EV_Cars/main/volvo.png" width="72" alt="Volvo" />
-
-</div>
+The dashboard explores manufacturer population, BEV/PHEV distribution, model-year trends, electric-range categories, and county distribution.
 
 ---
 
@@ -139,7 +177,7 @@ The SQL script creates and selects the `ev_project` database and includes querie
 - Average electric range by manufacturer and EV type
 - Manufacturer ranking, EV-type distribution, and yearly trend
 
-> The SQL script expects `vehicles` and `locations` tables to have already been loaded. Table-creation/import instructions are described above.
+> The SQL script expects `vehicles` and `locations` tables to have already been loaded. Table import steps are described above.
 
 ---
 
@@ -185,9 +223,9 @@ AVERAGE(vehicles[electric_range])
 ## 🚀 Run the Project
 
 1. Clone or download this repository and extract a dataset archive.
-2. Open `EV_Project.ipynb` and update its CSV path to the extracted dataset location.
-3. Run the notebook to create the cleaned CSV under `output/ev_cleaned.csv`.
-4. Import the cleaned CSV into MySQL Workbench as `vehicles`; prepare `locations` if you need the location-join queries.
+2. Open `EV_Project.ipynb` and update its CSV path to your extracted dataset location.
+3. Run the notebook to clean the data, explore it, and create `output/ev_cleaned.csv`.
+4. Import that CSV into MySQL Workbench as `vehicles` (or use the optional SQLAlchemy method); prepare `locations` if needed for location joins.
 5. Run `DA_EV_Project.sql` in MySQL Workbench.
 6. Connect Power BI Desktop to the `ev_project` MySQL database using the steps above.
 
