@@ -65,40 +65,23 @@ flowchart LR
 
 The notebook loads the CSV into a Pandas DataFrame and examines its shape, columns, data types, and summary statistics. It standardizes column names, checks missing values and duplicate vehicle IDs, normalizes selected text columns, derives a short BEV/PHEV label and electric-range categories, and exports the cleaned dataset to `output/ev_cleaned.csv`.
 
-### 2. Python EDA and charts
+### 2. Python EDA and plot gallery
 
-The notebook uses **Pandas `groupby` and aggregation** to summarize EV records by manufacturer and calculate total vehicles, distinct models, average electric range, average listed MSRP, and manufacturer market share. It sorts those results to compare the leading manufacturers. Matplotlib and Seaborn are imported for visual exploration and charting.
+The notebook explores the data with Pandas summaries and uses Matplotlib/Seaborn for visual analysis. The charts focus on manufacturer counts and market share, electric range, EV type, and model-year trends.
 
-Useful EDA charts for these summaries include:
+<div align="center">
 
-- **Horizontal bar chart:** vehicle counts by leading manufacturer.
-- **Bar chart:** manufacturer market share.
-- **Bar chart:** average electric range by EV type or manufacturer.
-- **Year trend line:** vehicle record counts by model year.
-- **EV type distribution:** BEV versus PHEV counts or percentages.
+<a href="https://github.com/ddvaibhav/EV_Cars/blob/main/Dashboard.jpeg">
+  <img src="https://raw.githubusercontent.com/ddvaibhav/EV_Cars/main/Dashboard.jpeg" width="92%" alt="EV analysis plots and Power BI dashboard" />
+</a>
 
-These charts are built from grouped summary DataFrames: aggregate first, sort or select the categories to display, then pass the category and metric columns to Matplotlib/Seaborn. The notebook's manufacturer summary is the source for the manufacturer and market-share comparisons; use the notebook to see its executed plots and outputs.
+<br />
 
-Example pattern:
+<a href="https://github.com/ddvaibhav/EV_Cars/blob/main/EV_Project.ipynb">View the Python EDA notebook</a>
 
-```python
-import matplotlib.pyplot as plt
-import seaborn as sns
+</div>
 
-manufacturer_summary = (
-    df.groupby("make", as_index=False)
-      .agg(total_vehicles=("dol_vehicle_id", "count"))
-      .sort_values("total_vehicles", ascending=False)
-      .head(10)
-)
-
-sns.barplot(data=manufacturer_summary, x="total_vehicles", y="make", color="#16a34a")
-plt.title("Top 10 EV Manufacturers")
-plt.xlabel("Registered vehicles")
-plt.ylabel("Manufacturer")
-plt.tight_layout()
-plt.show()
-```
+> The repository currently has the combined dashboard screenshot and animated preview, rather than separate image files for each individual chart. The screenshot above is clickable; open the notebook to inspect its exploratory analysis and chart outputs.
 
 ### 3. Python → MySQL
 
@@ -185,7 +168,7 @@ The SQL script creates and selects the `ev_project` database and includes querie
 
 | File | Description |
 |:--|:--|
-| [Dashboard.jpeg](https://github.com/ddvaibhav/EV_Cars/blob/main/Dashboard.jpeg) | Dashboard screenshot |
+| [Dashboard.jpeg](https://github.com/ddvaibhav/EV_Cars/blob/main/Dashboard.jpeg) | Dashboard screenshot with charts |
 | [Animated dashboard GIF](https://github.com/ddvaibhav/EV_Cars/blob/main/ev-dashboard-animated.gif) | Animated dashboard preview |
 | [DA_EV_Project.sql](https://github.com/ddvaibhav/EV_Cars/blob/main/DA_EV_Project.sql) | MySQL analysis queries |
 | [EV_Project.ipynb](https://github.com/ddvaibhav/EV_Cars/blob/main/EV_Project.ipynb) | Python cleaning and exploratory analysis notebook |
