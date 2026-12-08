@@ -1,65 +1,4 @@
-from PIL import Image, ImageDraw, ImageFilter
-from pathlib import Path
-import math, shutil, zipfile, textwrap
-
-base = Path("/mnt/data/ev_sales_dashboard_readme")
-assets = base / "assets"
-assets.mkdir(parents=True, exist_ok=True)
-
-src = Path("/mnt/data/image.webp")
-img = Image.open(src).convert("RGB")
-# Keep a clean, optimized project preview.
-preview = img.copy()
-preview.save(assets / "ev-sales-dashboard.webp", "WEBP", quality=90, method=6)
-
-# Create a subtle animated hero: a moving cyan/blue glow around the dashboard screenshot.
-w, h = img.size
-frames = []
-pad = 18
-canvas_size = (w + pad*2, h + pad*2)
-for i in range(36):
-    frame = Image.new("RGB", canvas_size, (8, 12, 25))
-    # Soft moving glow behind the preview.
-    glow = Image.new("RGBA", canvas_size, (0, 0, 0, 0))
-    gd = ImageDraw.Draw(glow)
-    phase = 2 * math.pi * i / 36
-    cx = canvas_size[0] / 2 + math.cos(phase) * (w * 0.24)
-    cy = canvas_size[1] / 2 + math.sin(phase) * (h * 0.18)
-    radius = max(w, h) * 0.42
-    gd.ellipse((cx-radius, cy-radius, cx+radius, cy+radius), fill=(0, 155, 255, 85))
-    glow = glow.filter(ImageFilter.GaussianBlur(70))
-    frame = Image.alpha_composite(frame.convert("RGBA"), glow)
-    # Animated border gradient.
-    border = Image.new("RGBA", canvas_size, (0, 0, 0, 0))
-    bd = ImageDraw.Draw(border)
-    x0, y0, x1, y1 = 7, 7, canvas_size[0]-7, canvas_size[1]-7
-    # Draw a rotating bright segment around a rounded rectangle.
-    bd.rounded_rectangle((x0, y0, x1, y1), radius=22, outline=(35, 80, 120, 180), width=3)
-    angle = phase
-    px = canvas_size[0]/2 + math.cos(angle) * (canvas_size[0]*0.47)
-    py = canvas_size[1]/2 + math.sin(angle) * (canvas_size[1]*0.47)
-    bd.ellipse((px-10, py-10, px+10, py+10), fill=(50, 210, 255, 255))
-    border = border.filter(ImageFilter.GaussianBlur(5))
-    frame = Image.alpha_composite(frame, border)
-    # Gentle breathing zoom.
-    scale = 1.0 + 0.006 * math.sin(phase)
-    nw, nh = int(w*scale), int(h*scale)
-    resized = img.resize((nw, nh), Image.Resampling.LANCZOS)
-    x = (canvas_size[0]-nw)//2
-    y = (canvas_size[1]-nh)//2
-    frame.alpha_composite(resized.convert("RGBA"), (x, y))
-    frames.append(frame.convert("P", palette=Image.Palette.ADAPTIVE))
-
-frames[0].save(
-    assets / "ev-dashboard-animated.gif",
-    save_all=True,
-    append_images=frames[1:],
-    duration=85,
-    loop=0,
-    optimize=True,
-)
-
-readme = """<div align="center">
+<div align="center">
 
 # ⚡ EV Sales Dashboard
 
@@ -198,16 +137,3 @@ If you publish the project, include the original dataset source link, download d
 <sub>If you find this project useful, consider giving the repository a ⭐</sub>
 
 </div>
-"""
-(base / "README.md").write_text(readme, encoding="utf-8")
-
-zip_path = Path("/mnt/data/EV-Sales-Dashboard-README-Package.zip")
-with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as z:
-    for p in base.rglob("*"):
-        if p.is_file():
-            z.write(p, p.relative_to(base.parent))
-
-print("Created:")
-print(base / "README.md")
-print(assets / "ev-dashboard-animated.gif")
-print(zip_path)
