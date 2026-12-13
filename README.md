@@ -130,16 +130,37 @@ Matplotlib / Seaborn charts focus on manufacturer counts and market share, elect
 
 <div align="center">
 
-<a href="https://github.com/ddvaibhav/EV_Cars/blob/main/Dashboard.jpeg">
-  <img src="https://raw.githubusercontent.com/ddvaibhav/EV_Cars/main/Dashboard.jpeg" width="92%" alt="EV analysis plots and Power BI dashboard" />
-</a>
+<table>
+  <tr>
+    <td align="center" width="25%">
+      <h3>🏭</h3>
+      <b>Manufacturers</b><br />
+      <sub>Counts and market share by brand</sub>
+    </td>
+    <td align="center" width="25%">
+      <h3>🔋</h3>
+      <b>Electric Range</b><br />
+      <sub>Range distribution and categories</sub>
+    </td>
+    <td align="center" width="25%">
+      <h3>⚡</h3>
+      <b>EV Type</b><br />
+      <sub>BEV vs PHEV split</sub>
+    </td>
+    <td align="center" width="25%">
+      <h3>📅</h3>
+      <b>Model Year</b><br />
+      <sub>Registration trends over time</sub>
+    </td>
+  </tr>
+</table>
 
-<sub><a href="https://github.com/ddvaibhav/EV_Cars/blob/main/EV_Project.ipynb">View the EDA notebook</a></sub>
+<sub><a href="https://github.com/ddvaibhav/EV_Cars/blob/main/EV_Project.ipynb">📓 Open the EDA notebook to see every chart output</a></sub>
 
 </div>
 
 > [!NOTE]
-> The repository has one combined dashboard screenshot and an animated preview, not separate image files per chart. Open the notebook to see each chart output.
+> The repository has one dashboard screenshot (shown in the preview above) and an animated version, not separate image files per chart. Open the notebook to see each chart output.
 
 ### 3️⃣ Python → MySQL
 
