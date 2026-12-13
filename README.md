@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/ev-banner-animated.svg" width="100%" alt="Animated banner: an electric car driving across the EV Population Analytics title" />
+<img src="https://raw.githubusercontent.com/ddvaibhav/EV_Cars/main/assets/ev-banner-animated.svg" width="100%" alt="Animated banner: an electric car driving across the EV Population Analytics title" />
 
 <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=20&pause=1200&color=22C55E&center=true&vCenter=true&width=720&lines=Python+%E2%86%92+MySQL+%E2%86%92+Power+BI;Clean.+Query.+Visualize.;Driving+insights+from+EV+registrations" alt="Typing animation" />
 
