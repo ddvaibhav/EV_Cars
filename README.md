@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=venom&height=260&text=EV%20Population%20Analytics&fontSize=48&fontAlignY=40&desc=Washington%20State%20Electric%20Vehicle%20Dashboard&descAlignY=62&color=0:020617,50:0F766E,100:22C55E&fontColor=FFFFFF&descSize=18&animation=fadeIn" alt="EV Population Analytics banner" />
+<img src="assets/ev-banner-animated.svg" width="100%" alt="Animated banner: an electric car driving across the EV Population Analytics title" />
 
 <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=20&pause=1200&color=22C55E&center=true&vCenter=true&width=720&lines=Python+%E2%86%92+MySQL+%E2%86%92+Power+BI;Clean.+Query.+Visualize.;Driving+insights+from+EV+registrations" alt="Typing animation" />
 
