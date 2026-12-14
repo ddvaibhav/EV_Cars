@@ -28,14 +28,14 @@
   </defs>
 
   <style>
-    .drive { animation: drive 8s linear infinite; }
+    .hover { animation: hover 2.8s ease-in-out infinite; }
     .bob   { animation: bob 0.5s ease-in-out infinite alternate; }
     .spin  { animation: spin 0.7s linear infinite; transform-origin: 0 0; }
     .road  { animation: road 0.8s linear infinite; }
     .grid  { animation: grid 12s linear infinite; }
     .fade  { animation: fade 1.2s ease-in-out infinite alternate; }
     .zip   { animation: zip 0.6s linear infinite; }
-    @keyframes drive { from { transform: translateX(-760px); } to { transform: translateX(1760px); } }
+    @keyframes hover { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
     @keyframes bob   { from { transform: translateY(0); } to { transform: translateY(-3px); } }
     @keyframes spin  { to { transform: rotate(360deg); } }
     @keyframes road  { to { stroke-dashoffset: -76; } }
@@ -63,8 +63,8 @@
   <rect x="0" y="425" width="1600" height="75" fill="#020617" fill-opacity="0.6"/>
   <path class="road" d="M0 465H1700" stroke="#ffffff" stroke-opacity="0.3" stroke-width="3" stroke-dasharray="46 30"/>
 
-  <!-- car (drives left to right) -->
-  <g class="drive">
+  <!-- car floats in place -->
+  <g class="hover">
     <g transform="translate(0,87) scale(0.8)">
       <ellipse cx="1280" cy="448" rx="360" ry="30" fill="url(#glow)"/>
       <!-- speed lines behind car -->
