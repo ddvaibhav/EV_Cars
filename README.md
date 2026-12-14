@@ -98,25 +98,6 @@ flowchart LR
 
 ---
 
-## <img src="https://api.iconify.design/mdi/car-electric.svg?color=%2322C55E" width="24" /> Manufacturer Spotlight
-
-<div align="center">
-
-<img src="tesla.png" width="180" alt="Tesla" />
-<img src="bmw.png" width="180" alt="BMW" />
-<img src="audi.png" width="180" alt="Audi" />
-<img src="kia.png" width="180" alt="Kia" />
-<img src="nissan.png" width="180" alt="Nissan" />
-<img src="ford.png" width="180" alt="Ford" />
-<img src="chevrolet.png" width="180" alt="Chevrolet" />
-<img src="toyota.png" width="180" alt="Toyota" />
-<img src="volkswagen.png" width="180" alt="Volkswagen" />
-<img src="volvo.png" width="180" alt="Volvo" />
-
-</div>
-
----
-
 ## <img src="https://api.iconify.design/mdi/code-braces.svg?color=%234479A1" width="24" /> Python Workflow
 
 <details>
