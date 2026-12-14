@@ -12,7 +12,10 @@
 [![Power BI](https://img.shields.io/badge/Power_BI-F2C811?style=for-the-badge&logo=powerbi&logoColor=black)](EV-Car-Population.zip)
 [![Jupyter](https://img.shields.io/badge/Jupyter-F37626?style=for-the-badge&logo=jupyter&logoColor=white)](EV_Project.ipynb)
 
-[Dashboard](#-interactive-dashboard) · [Key Insights](#-key-insights) · [Workflow](#-project-workflow) · [Files](#-repository-files)
+[![Dashboard](https://img.shields.io/badge/Explore-Dashboard-7C3AED?style=flat-square)](#-interactive-dashboard)
+[![Insights](https://img.shields.io/badge/View-Insights-059669?style=flat-square)](#-key-insights)
+[![Workflow](https://img.shields.io/badge/Open-Workflow-0891B2?style=flat-square)](#-project-workflow)
+[![Files](https://img.shields.io/badge/Browse-Files-EF4444?style=flat-square)](#-repository-files)
 
 </div>
 
@@ -22,6 +25,10 @@
 <br>
 
 ## <img src="https://api.iconify.design/mdi/chart-box-multiple.svg?color=%2322C55E" width="28" /> Project at a Glance
+
+<div align="center">
+<img src="kpi.svg" alt="Key EV analytics metrics" width="100%" />
+</div>
 
 <table>
   <tr>
@@ -48,14 +55,26 @@ This end-to-end analytics project transforms raw Washington EV registration data
 
 ### <img src="https://api.iconify.design/mdi/chart-donut.svg?color=%23F59E0B" width="22" /> Dashboard coverage
 
-| Area | What it shows |
-|:--|:--|
-| 🚗 **Manufacturer mix** | Vehicle population and leading brands |
-| 🔋 **EV technology** | BEV versus PHEV registration share |
-| 📈 **Registration trend** | Growth by model year |
-| 🛣️ **Electric range** | Range category distribution |
-| 📍 **Geographic spread** | County and location concentration |
-| 🎯 **Executive KPIs** | Records, manufacturers, models, range and leading brand |
+<details open>
+<summary><b>🚗 Explore Manufacturer & EV Technology</b></summary>
+
+Compare leading manufacturers, BEV/PHEV mix and model-level registration concentration.
+
+</details>
+
+<details>
+<summary><b>📈 Explore Registration Trends & Electric Range</b></summary>
+
+Review growth by model year and see how vehicles distribute across electric-range categories.
+
+</details>
+
+<details>
+<summary><b>📍 Explore Geography & Executive KPIs</b></summary>
+
+Find county and location concentration alongside records, manufacturers, models, average range and the leading brand.
+
+</details>
 
 ---
 

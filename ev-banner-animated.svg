@@ -1,7 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="500" viewBox="0 0 1600 500" xmlns:c2pa="http://c2pa.org/manifest">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:c2pa="http://c2pa.org/manifest" width="1600" height="500" viewBox="0 0 1600 500" role="img" aria-labelledby="title description">
+  <title id="title">Washington EV Population Analytics</title>
+  <desc id="description">A colorful animated electric vehicle analytics banner for Washington State.</desc>
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#020617"/><stop offset="0.55" stop-color="#0F766E"/><stop offset="1" stop-color="#22C55E"/>
+      <stop offset="0" stop-color="#081126"/>
+      <stop offset="0.32" stop-color="#172554"/>
+      <stop offset="0.58" stop-color="#4C1D95"/>
+      <stop offset="0.78" stop-color="#0369A1"/>
+      <stop offset="1" stop-color="#059669"/>
+    </linearGradient>
+    <linearGradient id="aurora" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#22D3EE" stop-opacity="0"/>
+      <stop offset="0.35" stop-color="#22D3EE" stop-opacity=".78"/>
+      <stop offset="0.68" stop-color="#A78BFA" stop-opacity=".82"/>
+      <stop offset="1" stop-color="#F472B6" stop-opacity="0"/>
     </linearGradient>
     <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#F8FAFC"/><stop offset="0.45" stop-color="#CBD5E1"/><stop offset="1" stop-color="#64748B"/>
@@ -33,6 +45,10 @@
     .spin  { animation: spin 0.7s linear infinite; transform-origin: 0 0; }
     .road  { animation: road 0.8s linear infinite; }
     .grid  { animation: grid 12s linear infinite; }
+    .aurora { animation: aurora 7s ease-in-out infinite alternate; }
+    .pulse { animation: pulse 2s ease-in-out infinite; transform-origin: center; }
+    .float1 { animation: float1 5s ease-in-out infinite; }
+    .float2 { animation: float2 7s ease-in-out infinite; }
     .fade  { animation: fade 1.2s ease-in-out infinite alternate; }
     .zip   { animation: zip 0.6s linear infinite; }
     @keyframes hover { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
@@ -42,9 +58,23 @@
     @keyframes grid  { to { transform: translateX(-200px); } }
     @keyframes fade  { from { opacity: .35; } to { opacity: 1; } }
     @keyframes zip   { from { transform: translateX(0); opacity: .5; } to { transform: translateX(-60px); opacity: 0; } }
+    @keyframes aurora { from { transform: translateX(-180px) scaleX(.9); } to { transform: translateX(220px) scaleX(1.08); } }
+    @keyframes pulse { 50% { transform: scale(1.12); opacity: .72; } }
+    @keyframes float1 { 50% { transform: translate(18px,-12px); } }
+    @keyframes float2 { 50% { transform: translate(-22px,14px); } }
   </style>
 
   <rect width="1600" height="500" fill="url(#bg)"/>
+
+  <!-- colorful aurora and floating particles -->
+  <ellipse class="aurora" cx="800" cy="100" rx="760" ry="210" fill="url(#aurora)" opacity=".38"/>
+  <g fill="#FFFFFF">
+    <circle class="pulse" cx="510" cy="72" r="5" opacity=".8"/>
+    <circle class="float1" cx="720" cy="235" r="7" fill="#67E8F9" opacity=".55"/>
+    <circle class="float2" cx="1400" cy="120" r="6" fill="#F9A8D4" opacity=".75"/>
+    <circle class="pulse" cx="1510" cy="310" r="4" fill="#FDE047" opacity=".9"/>
+    <circle class="float1" cx="360" cy="260" r="4" fill="#C4B5FD" opacity=".7"/>
+  </g>
 
   <!-- moving grid -->
   <g class="grid" stroke="#ffffff" stroke-opacity="0.06">
@@ -54,9 +84,10 @@
 
   <!-- title -->
   <g font-family="Inter, 'Segoe UI', DejaVu Sans, Arial, sans-serif" fill="#FFFFFF">
-    <text x="80" y="82" font-size="20" font-weight="700" letter-spacing="6" fill="#86EFAC">WASHINGTON STATE</text>
-    <text x="80" y="156" font-size="70" font-weight="800">EV Population Analytics</text>
-    <text x="80" y="206" font-size="24" fill="#E2E8F0">Python  •  MySQL  •  Power BI Dashboard</text>
+    <text x="80" y="82" font-size="20" font-weight="700" letter-spacing="6" fill="#67E8F9">WASHINGTON STATE</text>
+    <text x="80" y="156" font-size="70" font-weight="800" fill="#FFFFFF">EV Population</text>
+    <text x="80" y="214" font-size="70" font-weight="800" fill="#FDE68A">Analytics</text>
+    <text x="82" y="260" font-size="24" fill="#DDD6FE">Python  •  MySQL  •  Power BI Dashboard</text>
   </g>
 
   <!-- road -->
