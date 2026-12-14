@@ -42,7 +42,7 @@ This end-to-end analytics project examines Washington State's registered electri
 
 [![Animated Dashboard Preview](ev-dashboard-animated.gif)](Dashboard.jpeg)
 
-*The animated preview is a quick tour; click it or open the full dashboard screenshot.*
+*Animated preview of the Power BI dashboard.*
 
 </div>
 
@@ -54,13 +54,6 @@ This end-to-end analytics project examines Washington State's registered electri
 - Electric-range category distribution
 - County-level vehicle concentration
 - KPI cards for records, manufacturers, models, range and leading brand
-
-<details>
-<summary><b>Open the full dashboard screenshot</b></summary>
-
-[![Power BI Dashboard](Dashboard.jpeg)](Dashboard.jpeg)
-
-</details>
 
 ---
 
