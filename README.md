@@ -1,6 +1,6 @@
 <div align="center">
 
-[![EV Population Analytics Banner](ev-banner-animated.svg)](Dashboard.jpeg)
+[![EV Population Analytics Banner](ev-banner.png)](ev-banner-animated.svg)
 
 # Washington EV Population Analytics
 
