@@ -1,172 +1,225 @@
-[![Banner](banner.svg)](banner.svg)
+<div align="center">
 
-# ⚡ Washington EV Population Dashboard
+[![EV Population Analytics Banner](ev-banner-animated.svg)](Dashboard.jpeg)
 
-**End-to-end data analytics project: Python ➜ MySQL ➜ Power BI**
+# Washington EV Population Analytics
 
-![Python](https://img.shields.io/badge/Python-Pandas-3776AB?logo=python&logoColor=white)
-![MySQL](https://img.shields.io/badge/MySQL-Database-4479A1?logo=mysql&logoColor=white)
-![Power BI](https://img.shields.io/badge/Power%20BI-Dashboard-F2C811?logo=powerbi&logoColor=black)
+**From 135,000+ registration records to one interactive Power BI dashboard**
 
-[![Dashboard Preview](Dashboard.jpeg)](Dashboard.jpeg)
+[![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)](EV_Project.ipynb)
+[![Pandas](https://img.shields.io/badge/Pandas-150458?style=for-the-badge&logo=pandas&logoColor=white)](EV_Project.ipynb)
+[![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white)](DA_EV_Project.sql)
+[![Power BI](https://img.shields.io/badge/Power_BI-F2C811?style=for-the-badge&logo=powerbi&logoColor=black)](EV-Car-Population.zip)
+[![Jupyter](https://img.shields.io/badge/Jupyter-F37626?style=for-the-badge&logo=jupyter&logoColor=white)](EV_Project.ipynb)
 
----
+[Explore the Dashboard](#-dashboard) · [View the Analysis](EV_Project.ipynb) · [Browse SQL](DA_EV_Project.sql)
 
-## 🎯 Project Overview
-
-This project analyses the electric vehicle population registered in Washington State to understand **manufacturers, BEV vs PHEV types, model-year trends, electric range and county distribution**. Raw CSV data is cleaned in Python, queried in MySQL, then visualised in an interactive Power BI dashboard.
-
-> 👀 Everything important is summarised below. Click the ▶ sections to expand them.
-
-> ℹ️ The source data records **registered vehicles**. One row is one vehicle record. It should not be read as a verified sales transaction.
+</div>
 
 ---
 
-## 🔄 Workflow
+## <img src="https://api.iconify.design/mdi/lightning-bolt.svg?color=%2300C853" width="24" /> Project at a Glance
 
-```
-EV CSV  ──►  Python (Jupyter)  ──►  ev_cleaned.csv  ──►  MySQL  ──►  Power BI Dashboard
-raw data     clean + EDA            output file         import +      visualise + insights
-                                                         queries
-```
+<table>
+  <tr>
+    <td align="center"><b>135K+</b><br/>Vehicle records</td>
+    <td align="center"><b>36</b><br/>Manufacturers</td>
+    <td align="center"><b>126</b><br/>Models</td>
+    <td align="center"><b>128.92 mi</b><br/>Average electric range</td>
+  </tr>
+</table>
 
-| Step | Tool                    | What was done                                                                   |
-| ---- | ----------------------- | ------------------------------------------------------------------------------- |
-| 1    | **Python (Pandas)**     | Read the EV CSV, cleaned it, explored it and exported `output/ev_cleaned.csv`   |
-| 2    | **MySQL**               | Imported the cleaned CSV with MySQL Workbench and ran analysis queries          |
-| 3    | **Power BI + DAX**      | Connected to MySQL, built KPIs, charts and filters                              |
+This end-to-end analytics project examines Washington State's registered electric vehicle population. Raw CSV data is cleaned and explored in Python, analysed with MySQL, and visualised through an interactive Power BI dashboard.
 
----
-
-## 📌 Key Metrics (KPIs)
-
-[![KPIs](kpi.svg)](kpi.svg)
+> [!IMPORTANT]
+> The source dataset records **vehicle registrations**, not confirmed sales transactions. A single row represents one vehicle record.
 
 ---
 
-## 📈 Charts
+## <img src="https://api.iconify.design/mdi/chart-timeline-variant.svg?color=%234479A1" width="24" /> Dashboard
 
-[![Animated dashboard](ev-dashboard-animated.gif)](Dashboard.jpeg)
+<div align="center">
 
-The dashboard covers manufacturer population, BEV / PHEV distribution, model-year trends, electric-range categories and county distribution. Click the animation to open the full screenshot.
+[![Animated Dashboard Preview](ev-dashboard-animated.gif)](Dashboard.jpeg)
 
-[![3D scene](ev-3d-scene.svg)](https://claude.ai/artifact/21ZgX3dDAfw8JV4h5WcAZd)
+*The animated preview is a quick tour; click it or open the full dashboard screenshot.*
 
-Click the scene to open the interactive 3D version.
+</div>
 
----
+### Dashboard insights
 
-## 🔍 Key Insights
-
-**🏭 By Manufacturer**
-
-- The dataset covers **36 manufacturers** and **126 models**.
-- **Tesla** is the leading brand by number of records.
-
-**🔋 By Electric Range**
-
-- The average electric range across all records is **128.92 mi**.
-- Records are grouped into electric-range categories on the dashboard.
-
-**📅 Data Scope**
-
-- The cleaned dataset holds about **135K vehicle records**.
-- Each record is a registered vehicle, not a sale.
-
----
-
-## 🗂️ Dashboard Features
-
-- ✅ KPI cards (Vehicle Records, Manufacturers, Models, Avg. Electric Range, Leading Brand)
-- ✅ Manufacturer population
-- ✅ BEV vs PHEV distribution
-- ✅ Model-year trends
-- ✅ Electric-range categories
-- ✅ County distribution
-
----
-
-## 🐍 Python Code (Data Cleaning & Export)
-
-> Full code: [`EV_Project.ipynb`](EV_Project.ipynb)
+- Manufacturer population and market concentration
+- Battery Electric Vehicle (BEV) vs. Plug-in Hybrid Electric Vehicle (PHEV) split
+- Model-year registration trends
+- Electric-range category distribution
+- County-level vehicle concentration
+- KPI cards for records, manufacturers, models, range and leading brand
 
 <details>
-<summary><b>Show code</b></summary>
+<summary><b>Open the full dashboard screenshot</b></summary>
 
-Simplified outline of the notebook. Column names depend on your CSV.
+[![Power BI Dashboard](Dashboard.jpeg)](Dashboard.jpeg)
+
+</details>
+
+---
+
+## <img src="https://api.iconify.design/mdi/cog-play.svg?color=%23F2C811" width="24" /> Data Pipeline
+
+```mermaid
+flowchart LR
+    A[(EV CSV)] -->|Pandas cleaning| B[Clean Dataset]
+    B -->|EDA & exports| C[(MySQL)]
+    C -->|SQL queries| D[(Power BI)]
+    D -->|DAX & visuals| E[Interactive Dashboard]
+
+    style A fill:#0F172A,stroke:#22C55E,color:#fff
+    style B fill:#0F172A,stroke:#22C55E,color:#fff
+    style C fill:#0F172A,stroke:#4479A1,color:#fff
+    style D fill:#0F172A,stroke:#F2C811,color:#fff
+    style E fill:#0F172A,stroke:#F2C811,color:#fff
+```
+
+| Stage | Technology | Deliverable |
+|:--|:--|:--|
+| 1. Extract | CSV / Pandas | Raw Washington EV registration data |
+| 2. Transform | Python / NumPy / Pandas | Cleaned columns, categories and derived fields |
+| 3. Explore | Jupyter / Matplotlib / Seaborn | Distribution, trend and relationship analysis |
+| 4. Analyse | MySQL 8+ | Ranking, aggregation and year/type comparisons |
+| 5. Visualise | Power BI / DAX | Interactive KPI and chart dashboard |
+
+---
+
+## <img src="https://api.iconify.design/mdi/chart-box.svg?color=%2322C55E" width="24" /> Key Insights
+
+<table>
+  <tr>
+    <td><b>Leading manufacturer</b><br/>Tesla records the largest vehicle population in the dataset.</td>
+    <td><b>Driving range</b><br/>Average electric range is approximately <b>128.92 miles</b>.</td>
+  </tr>
+  <tr>
+    <td><b>Coverage</b><br/>The cleaned dataset contains <b>135,038</b> records across <b>20 columns</b>.</td>
+    <td><b>Vehicle variety</b><br/>The project covers <b>36 manufacturers</b> and <b>126 models</b>.</td>
+  </tr>
+</table>
+
+---
+
+## <img src="https://api.iconify.design/mdi/car-electric.svg?color=%2322C55E" width="24" /> Manufacturer Spotlight
+
+<div align="center">
+
+<img src="tesla.png" width="180" alt="Tesla" />
+<img src="bmw.png" width="180" alt="BMW" />
+<img src="audi.png" width="180" alt="Audi" />
+<img src="kia.png" width="180" alt="Kia" />
+<img src="nissan.png" width="180" alt="Nissan" />
+<img src="ford.png" width="180" alt="Ford" />
+<img src="chevrolet.png" width="180" alt="Chevrolet" />
+<img src="toyota.png" width="180" alt="Toyota" />
+<img src="volkswagen.png" width="180" alt="Volkswagen" />
+<img src="volvo.png" width="180" alt="Volvo" />
+
+</div>
+
+---
+
+## <img src="https://api.iconify.design/mdi/code-braces.svg?color=%234479A1" width="24" /> Python Workflow
+
+<details>
+<summary><b>Show the notebook workflow</b></summary>
+
+The complete notebook is available at [`EV_Project.ipynb`](EV_Project.ipynb).
 
 ```python
 import pandas as pd
 
+# Load the Washington EV population data
 df = pd.read_csv("ev_car_population_project.csv")
 
-# standardise column names
-df.columns = df.columns.str.strip().str.lower().str.replace(" ", "_")
+# Standardise columns for a consistent MySQL and Power BI schema
+df.columns = (
+    df.columns
+      .str.strip()
+      .str.lower()
+      .str.replace(" ", "_")
+)
 
-# check missing values and duplicate vehicle IDs
-print(df.isna().sum())
+# Clean invalid records and duplicates
 df = df.drop_duplicates()
+df = df.dropna(subset=["make", "model", "model_year"])
 
-# export for MySQL
+# Export the prepared dataset
 df.to_csv("output/ev_cleaned.csv", index=False)
 ```
 
+Notebook areas include data loading, shape and schema checks, missing-value analysis, descriptive statistics, manufacturer/model comparisons, EV-type distribution, range analysis and visualisation.
+
 </details>
 
 ---
 
-## 🛢️ SQL Queries
-
-> Full file: [`DA_EV_Project.sql`](DA_EV_Project.sql)
+## <img src="https://api.iconify.design/mdi/database-search.svg?color=%234479A1" width="24" /> SQL Analysis
 
 <details>
-<summary><b>Show query</b></summary>
+<summary><b>Show a representative query</b></summary>
 
-Example query: top manufacturers by number of records.
+The complete query set is available at [`DA_EV_Project.sql`](DA_EV_Project.sql).
 
 ```sql
-SELECT make, COUNT(*) AS vehicles
+SELECT
+    make,
+    COUNT(*) AS total_vehicle_records
 FROM vehicles
 GROUP BY make
-ORDER BY vehicles DESC;
+ORDER BY total_vehicle_records DESC
+LIMIT 10;
 ```
+
+The SQL file also covers average range, EV-type share, yearly trends, manufacturer rankings, region analysis and MySQL table setup.
 
 </details>
 
 ---
 
-## 📁 Repository Structure
+## <img src="https://api.iconify.design/mdi/folder-open.svg?color=%23F2C811" width="24" /> Repository Files
 
-| File                                | Description                                       |
-| ----------------------------------- | ------------------------------------------------- |
-| `EV-Car-Population.zip`             | Dataset archive                                   |
-| `ev_car_population_project.csv.zip` | Additional dataset archive                        |
-| `EV_Project.ipynb`                  | Python notebook: cleaning + EDA                   |
-| `DA_EV_Project.sql`                 | MySQL queries                                     |
-| `Dashboard.jpeg`                    | Dashboard screenshot                              |
-| `ev-dashboard-animated.gif`         | Animated dashboard preview                        |
-| `banner.svg`, `kpi.svg`             | README banner and KPI cards                       |
-| `ev-3d-scene.svg`                   | Animated 3D scene for the README                  |
+| File | Purpose |
+|:--|:--|
+| [`EV_Project.ipynb`](EV_Project.ipynb) | Python cleaning, EDA and visualisation notebook |
+| [`DA_EV_Project.sql`](DA_EV_Project.sql) | MySQL setup and analysis queries |
+| [`EV-Car-Population.zip`](EV-Car-Population.zip) | Power BI report package (`.pbix`) |
+| [`ev_car_population_project.csv.zip`](ev_car_population_project.csv.zip) | Source Washington EV population data |
+| [`Dashboard.jpeg`](Dashboard.jpeg) | Full dashboard screenshot |
+| [`ev-dashboard-animated.gif`](ev-dashboard-animated.gif) | Animated dashboard preview |
+| [`ev-banner-animated.svg`](ev-banner-animated.svg) | Animated README banner |
+| [`ev-3d-scene.svg`](ev-3d-scene.svg) | Supplemental animated EV scene |
+| [`kpi.svg`](kpi.svg) | Animated KPI visual |
 
-> This repository does not include a Power BI `.pbix` file, credentials or a live connection configuration.
+> A live Power BI connection configuration and database credentials are not included.
 
 ---
 
-## 🛠️ Tools & Skills Used
+## <img src="https://api.iconify.design/mdi/tools.svg?color=%2394A3B8" width="24" /> Tech Stack
 
 `Python` · `Pandas` · `NumPy` · `Matplotlib` · `Seaborn` · `Jupyter Notebook` · `MySQL` · `Power BI` · `DAX` · `Data Cleaning` · `Data Visualisation`
 
 ---
 
-## ▶️ How to Run (optional)
+## <img src="https://api.iconify.design/mdi/play-circle.svg?color=%2322C55E" width="24" /> Run the Project
 
-1. Extract a dataset archive and run `EV_Project.ipynb` (update the CSV path). It creates `output/ev_cleaned.csv`.
-2. In MySQL Workbench, import the CSV into a table named `vehicles` (and prepare a `locations` table if you need county joins).
-3. Run the queries in `DA_EV_Project.sql`.
-4. In **Power BI Desktop**, connect to your MySQL database `ev_project` and build the visuals.
+1. Extract [`ev_car_population_project.csv.zip`](ev_car_population_project.csv.zip).
+2. Open [`EV_Project.ipynb`](EV_Project.ipynb) and update the CSV path.
+3. Run the notebook cells to clean and explore the data.
+4. Import the prepared tables into MySQL using the schema in [`DA_EV_Project.sql`](DA_EV_Project.sql).
+5. Open the Power BI report archive [`EV-Car-Population.zip`](EV-Car-Population.zip) and verify or create the database connection.
 
 ---
 
-## 👤 Author
+<div align="center">
 
-**Vaibhav D.** [GitHub](https://github.com/ddvaibhav)
+### Built by **Vaibhav Dnyaneshwar Daspute**
+
+[![GitHub](https://img.shields.io/badge/GitHub-ddvaibhav-181717?style=for-the-badge&logo=github)](https://github.com/ddvaibhav)
+
+</div>
